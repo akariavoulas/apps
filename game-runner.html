@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en" data-play="https://play.google.com/store/apps/details?id=com.akariavoulas.gamerunner" data-apple="https://apps.apple.com/app/id6832224129">
+<!-- One link for every phone. iPhone and iPad go to data-apple, Android goes to data-play, a computer sees both buttons.
+     When Game Runner: Prism Trails comes out in a store, write its public address in the line above. An empty one shows «coming soon». No app needs a new build. -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Game Runner: Prism Trails</title>
+<script>
+(function (d, n) {
+  // CUBOT is a phone. Every other «bot», and whoever only draws the preview card of a chat, stays here and reads the title and the picture.
+  var ua = n.userAgent.replace(/cubot/ig, ''), reader = /bot\b|crawl|spider|facebookexternalhit|preview|^(WhatsApp|Viber)/i.test(ua);
+  var android = !reader && /Android/i.test(ua);
+  // An iPad says that it is a Mac. Only its touch screen tells them apart.
+  var apple = !reader && !android && (/iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && n.maxTouchPoints > 1);
+  // Where the friend came from, for the numbers of Google Play: ?src=youtube. Without it: the «Send it to a friend» button.
+  var src = (/[?&]src=([a-z0-9_-]{1,24})(&|$)/i.exec(location.search) || [0, 'friend'])[1];
+  var s = d.dataset, name = location.pathname.replace(/\.html$/, '').split('/').pop();
+  if (s.play) s.play += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=smart_link&utm_campaign=' + name);
+  if (/^el\b/i.test(n.language || '')) d.lang = 'el';
+  s.on = android ? 'play' : apple ? 'apple' : 'both';
+  if (s[s.on]) location.replace(s[s.on]);
+})(document.documentElement, navigator);
+</script>
+<meta name="description" content="By day you leave a line of light. By night that light is your only road.">
+<link rel="canonical" href="https://akariavoulas.github.io/apps/game-runner">
+<link rel="icon" type="image/jpeg" href="img/game-runner-icon.jpg">
+<link rel="apple-touch-icon" href="img/game-runner-icon.jpg">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Andreas Kariavoulas">
+<meta property="og:url" content="https://akariavoulas.github.io/apps/game-runner">
+<meta property="og:title" content="Game Runner: Prism Trails">
+<meta property="og:description" content="By day you leave a line of light. By night that light is your only road.">
+<meta property="og:image" content="https://akariavoulas.github.io/apps/img/game-runner.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta property="og:image:alt" content="Game Runner: Prism Trails">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#0f1220;color:#eef0f8;line-height:1.5;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:28px 20px;text-align:center}
+main{max-width:430px;width:100%}
+img{width:128px;height:128px;border-radius:28px;display:block;margin:0 auto 18px}
+h1{font-size:27px;line-height:1.2;margin-bottom:10px}
+p{color:#c8cce0;font-size:17px}
+#stores{display:grid;gap:12px;margin:24px 0 10px}
+.b{display:block;background:#f5b83d;color:#141414;font-weight:700;font-size:18px;text-decoration:none;border-radius:14px;padding:13px 18px;min-height:52px}
+.b:hover{background:#ffcb62}
+.soon{border:1px dashed #6a74a6;border-radius:14px;padding:13px 18px;color:#eef0f8}
+.more{color:#ffd27a;display:inline-block;padding:12px;min-height:48px}
+footer{color:#c3c8dc;font-size:15px}
+footer a{color:#ffd27a;display:inline-block;padding:12px 4px;min-height:44px}
+:focus-visible{outline:3px solid #ffd27a;outline-offset:3px;border-radius:14px}
+[data-el]{display:none}
+html[lang="el"] [data-el]{display:inline}
+html[lang="el"] [data-en]{display:none}
+</style>
+</head>
+<body>
+<main>
+<img src="img/game-runner-icon.jpg" alt="" width="128" height="128">
+<h1 lang="en">Game Runner: Prism Trails</h1>
+<p><span data-el lang="el">Τη μέρα αφήνεις πίσω σου μια φωτεινή γραμμή. Τη νύχτα αυτό το φως είναι ο μόνος σου δρόμος.</span><span data-en lang="en">By day you leave a line of light. By night that light is your only road.</span></p>
+<div id="stores"><noscript><a class="b" href="./">Google Play / App Store</a></noscript></div>
+<a class="more" href="./"><span data-el lang="el">Δες και τα άλλα παιχνίδια μας</span><span data-en lang="en">See our other games</span></a>
+</main>
+<footer>Andreas Kariavoulas · <a href="./#prosvasimotita"><span data-el lang="el">Προσβασιμότητα</span><span data-en lang="en">Accessibility</span></a></footer>
+<script>
+(function (s, box) {
+  var stores = { play: 'Google Play', apple: 'App Store' }, other = s.on === 'play' ? 'apple' : 'play', rows = [];
+  function both(el, en) { return '<span data-el lang="el">' + el + '</span><span data-en lang="en">' + en + '</span>'; }
+  function button(k) { rows.push('<a class="b" href="' + s[k].replace(/&/g, '&amp;') + '">' + stores[k] + '</a>'); }
+  function soon(el, en) { rows.push('<p class="soon">' + both(el, en) + '</p>'); }
+  if (!s.play && !s.apple) soon('Έρχεται σύντομα στο App Store και στο Google Play', 'Coming soon to the App Store and Google Play');
+  else if (s.on === 'both') ['play', 'apple'].forEach(function (k) { s[k] ? button(k) : soon('Σύντομα και στο ' + stores[k], 'Coming soon to ' + (k === 'apple' ? 'the ' : '') + stores[k]); });
+  else if (s[s.on]) button(s.on);
+  else soon('Τώρα υπάρχει μόνο στο ' + stores[other] + '. Σύντομα και στο ' + stores[s.on] + '.', 'Right now it is only on ' + (other === 'apple' ? 'the ' : '') + stores[other] + '. Coming soon to ' + (s.on === 'apple' ? 'the ' : '') + stores[s.on] + '.');
+  box.innerHTML = rows.join('');
+})(document.documentElement.dataset, document.getElementById('stores'));
+</script>
+</body>
+</html>
