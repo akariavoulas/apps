@@ -47,4 +47,4 @@ Do this before the first build of the app, so that its «Send to a Friend» butt
 - Never rename or delete one of these files. The link is written inside apps that people have on their phones.
 - Never put another redirect or a second page in front of it.
 
-Add `?src=youtube` (or another word) at the end of a link that goes under a video or a post. Google Play then shows how many installs came from there. Without it the source is `friend`.
+Add `?src=youtube` (or another word, up to 24 letters) at the end of a link that goes under a video or a post. Both stores then count the installs that came from there: Google Play as a UTM source, the App Store under Analytics, Campaigns (from 5 installs up). Without it the source is `friend`.

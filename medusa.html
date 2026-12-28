@@ -13,10 +13,11 @@
   var android = !reader && /Android/i.test(ua);
   // An iPad says that it is a Mac. Only its touch screen tells them apart.
   var apple = !reader && !android && (/iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua) && n.maxTouchPoints > 1);
-  // Where the friend came from, for the numbers of Google Play: ?src=youtube. Without it: the «Send it to a friend» button.
+  // Where the visitor came from, for the numbers of the two stores: ?src=youtube. Without it: the «Send it to a friend» button.
   var src = (/[?&]src=([a-z0-9_-]{1,24})(&|$)/i.exec(location.search) || [0, 'friend'])[1];
   var s = d.dataset, name = location.pathname.replace(/\.html$/, '').split('/').pop();
   if (s.play) s.play += '&referrer=' + encodeURIComponent('utm_source=' + src + '&utm_medium=smart_link&utm_campaign=' + name);
+  if (s.apple) s.apple += '?pt=129760662&ct=' + src + '&mt=8'; // App Store Connect -> Analytics -> Campaigns
   if (/^el\b/i.test(n.language || '')) d.lang = 'el';
   s.on = android ? 'play' : apple ? 'apple' : 'both';
   if (s[s.on]) location.replace(s[s.on]);
